@@ -186,3 +186,18 @@ a.pager__link {
   font-size: 0.9em;
   white-space: nowrap;
 }
+
+/* 「morugon」と「kasumi」の文字（サイト上部・フッター）は画像（SVG）。シェア画像と同じ Avenir Next の太字の形なので、どの端末でも同じに見える。
+   画像は _includes/logo-morugon.svg・logo-kasumi.svg。作り直すときは python3 _notes/make-logo.py（名前を変えたときなど）
+   高さ 1.366em ＝ その場所の文字の大きさに合わせた高さ（ふつうの文字と同じ大きさに見える） */
+.logo-text {
+  display: inline-block;
+  height: 1.366em;
+  width: auto;
+  vertical-align: middle;
+}
+.site-title,
+.site-title:visited {
+  color: #333333;
+  letter-spacing: 0;
+}

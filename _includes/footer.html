@@ -4,7 +4,7 @@
   <div class="wrapper">
 
     <div class="footer-brand">
-      <p class="footer-brand__title">{{ site.title | escape }}</p>
+      <p class="footer-brand__title">{%- include logo-morugon.svg -%}</p>
       <p class="footer-brand__desc">{{ site.description | escape }}</p>
     </div>
 
@@ -14,7 +14,7 @@
         <p class="footer-label">書いている人</p>
         <div class="profile-head">
           <img class="profile-icon" src="{{ '/assets/images/profile.jpg' | relative_url }}" alt="" width="48" height="48" loading="lazy">
-          <p class="profile-name">{{ site.author_name | default: site.title | escape }}</p>
+          <p class="profile-name">{%- include logo-kasumi.svg -%}</p>
         </div>
         <p class="profile-bio">北関東の田舎で三兄弟を子育て中。写真、おもちゃ好き。仕事は子どもたちのお世話と家業の経理。</p>
         <ul class="social-links-list">
