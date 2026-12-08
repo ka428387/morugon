@@ -201,3 +201,114 @@ a.pager__link {
   color: #333333;
   letter-spacing: 0;
 }
+
+/* トップの写真と見出し（_includes/home-intro.html） */
+.home-intro {
+  margin: 0 0 2.5em;
+}
+.home-intro__photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 60%;
+  border-radius: 6px;
+  margin: 0 0 1.4em;
+}
+.home-intro__title {
+  font-size: 1.5em;
+  font-weight: bold;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.3em;
+}
+.home-intro__title span {
+  display: inline-block; /* スマホでは「三兄弟と、」のあとで折り返す */
+}
+.home-intro__text {
+  margin: 0;
+  color: #777777;
+  font-size: 0.95em;
+  letter-spacing: 0.04em;
+}
+@media (max-width: 600px) {
+  .home-intro__photo {
+    aspect-ratio: 4 / 3;
+  }
+  .home-intro__title {
+    font-size: 1.3em;
+  }
+}
+
+/* 季節の企画の帯（_includes/season-banner.html） */
+.season-banner,
+.season-banner:visited {
+  display: flex;
+  align-items: center;
+  gap: 1.2em;
+  margin: 0 0 2.5em;
+  padding: 1em 1.2em;
+  border-radius: 8px;
+  background: #f4efe6;
+  color: #333333;
+  text-decoration: none;
+}
+.season-banner:hover {
+  text-decoration: none;
+  background: #efe7da;
+}
+.season-banner__image {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.season-banner__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  min-width: 0;
+}
+.season-banner__label {
+  font-size: 0.8em;
+  color: #4a90a4;
+  font-weight: bold;
+  letter-spacing: 0.05em;
+}
+.season-banner__title {
+  font-size: 1.1em;
+  font-weight: bold;
+}
+.season-banner__text {
+  font-size: 0.9em;
+  color: #555555;
+}
+.season-banner__more {
+  font-size: 0.9em;
+  color: #4a90a4;
+  margin-top: 0.2em;
+}
+@media (max-width: 600px) {
+  .season-banner {
+    gap: 0.9em;
+    padding: 0.9em;
+  }
+  .season-banner__image {
+    flex-basis: 88px;
+    width: 88px;
+    height: 88px;
+  }
+}
+
+/* トップの「新着記事」の見出し（_layouts/home-with-image.html） */
+.home-section-title {
+  font-size: 1em;
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  color: #666666;
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 0.4em;
+  margin: 0 0 1em;
+}

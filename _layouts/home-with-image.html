@@ -6,6 +6,13 @@ layout: default
     <h1 class="page-heading">{{ page.title }}</h1>
   {%- endif -%}
 
+  {%- comment -%} 自己紹介と季節の帯は1ページ目だけ（/page2/ 以降は記事一覧だけ） {%- endcomment -%}
+  {%- unless paginator.page > 1 -%}
+    {%- include home-intro.html -%}
+    {%- include season-banner.html -%}
+    <h2 class="home-section-title">新着記事</h2>
+  {%- endunless -%}
+
   {{ content }}
 
   {%- comment -%} 10本ずつ（_config.yml の paginate）。1ページ目の最初の写真だけはすぐ読み込み、ほかは画面に近づいてから {%- endcomment -%}

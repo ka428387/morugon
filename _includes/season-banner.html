@@ -1,0 +1,27 @@
+{%- comment -%}
+  季節の企画の帯（トップの自己紹介のすぐ下）。今はおもちゃのアドベントカレンダー（12/1〜25）。
+  data-until の日を過ぎたら、ビルドし直さなくてもページを開いた時点で消える（日本時間）。
+  ビルドが data-until より後なら、そもそも出さない。
+  次の季節企画に差し替えるときは、中身と data-until を書き換える。企画がない時期は index.html から外す。
+{%- endcomment -%}
+{%- assign season_until = "2026-12-25" -%}
+{%- assign build_day = site.time | date: "%Y-%m-%d" -%}
+{%- if build_day <= season_until -%}
+<a class="season-banner" href="https://toy-advent.pages.dev/" target="_blank" rel="noopener noreferrer" data-until="{{ season_until }}">
+  <img class="season-banner__image" src="{{ '/assets/images/toy-advent-01.jpg' | relative_url }}" alt="" width="120" height="80">
+  <span class="season-banner__body">
+    <span class="season-banner__label">12月1日〜25日・開催中</span>
+    <span class="season-banner__title">おもちゃのアドベントカレンダー</span>
+    <span class="season-banner__text">毎日ひとつ、みんなの「おもちゃの話」が開いていきます。</span>
+    <span class="season-banner__more">今日の扉を開く →</span>
+  </span>
+</a>
+<script>
+  (function () {
+    var el = document.querySelector('.season-banner[data-until]');
+    if (!el) return;
+    var now = new Date(Date.now() + 9 * 60 * 60 * 1000).toISOString().slice(0, 10);
+    if (now > el.getAttribute('data-until')) el.remove();
+  })();
+</script>
+{%- endif -%}
