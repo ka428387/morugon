@@ -1,0 +1,37 @@
+{%- comment -%}
+  トップの「よく読まれている記事」と「カテゴリから探す」（連載の枠の下、新着の上）。
+  人気の4本は _data/popular.yml に記事のURLを書く（アナリティクスを見て手で選ぶ）。
+  カテゴリのボタンは categories/*.md から作る（ヘッダーのメニューと同じ順）。
+{%- endcomment -%}
+<section class="home-popular">
+  <h2 class="home-section-title">よく読まれている記事</h2>
+  <ul class="home-cards">
+    {%- for url in site.data.popular limit: 4 -%}
+      {%- assign post = site.posts | where: "url", url | first -%}
+      {%- if post -%}
+    <li>
+      <a href="{{ post.url | relative_url }}">
+        <span class="home-cards__thumb">{%- if post.image -%}<img src="{{ post.image | relative_url }}" alt="" loading="lazy"{% if post.image_position %} style="object-position: {{ post.image_position }};"{% endif %}>{%- endif -%}</span>
+        <span class="home-cards__title">{{ post.title | escape }}</span>
+      </a>
+    </li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+</section>
+
+<section class="home-catnav">
+  <h2 class="home-section-title">カテゴリから探す</h2>
+  <ul class="home-catnav__list">
+    {%- assign cat_order = "toys,photo,life,parenting,thoughts,ai,work" | split: "," -%}
+    {%- for slug in cat_order -%}
+      {%- assign cat_url = "/categories/" | append: slug | append: "/" -%}
+      {%- assign cat_page = site.pages | where: "url", cat_url | first -%}
+      {%- if cat_page -%}
+        {%- assign cat_count = site.posts | where_exp: "p", "p.categories contains cat_page.category" | size -%}
+    <li><a href="{{ cat_page.url | relative_url }}">{{ cat_page.title }}<span>{{ cat_count }}</span></a></li>
+      {%- endif -%}
+    {%- endfor -%}
+    <li><a href="{{ '/apps/' | relative_url }}">つくったアプリ</a></li>
+  </ul>
+</section>

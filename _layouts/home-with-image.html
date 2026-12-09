@@ -11,30 +11,29 @@ layout: default
     {%- include home-intro.html -%}
     {%- include season-banner.html -%}
     {%- include home-series.html -%}
+    {%- include home-popular.html -%}
     <h2 class="home-section-title">新着記事</h2>
   {%- endunless -%}
 
   {{ content }}
 
-  {%- comment -%} 10本ずつ（_config.yml の paginate）。1ページ目の最初の写真だけはすぐ読み込み、ほかは画面に近づいてから {%- endcomment -%}
+  {%- comment -%}
+    5本ずつ（_config.yml の paginate）。左に小さな写真、右に日付と題名だけ（紹介文は出さない。2026-12-09）。
+    写真は画面に近づいてから読み込む（トップの上のほうは別の写真なので）
+  {%- endcomment -%}
   {%- assign list_posts = paginator.posts | default: site.posts -%}
-  <ul class="post-list">
+  <ul class="post-list post-list--compact">
     {%- for post in list_posts -%}
     <li>
-      <span class="post-meta">{{ post.date | date: "%Y年%-m月%-d日" }}</span>
-      <h3>
-        <a class="post-link" href="{{ post.url | relative_url }}">
-          {{ post.title | escape }}
-        </a>
-      </h3>
-      {%- if post.image -%}
-      <a class="post-list__thumb" href="{{ post.url | relative_url }}">
-        <img src="{{ post.image | relative_url }}" alt="{{ post.title | escape }}"{% unless forloop.first and paginator.page == 1 %} loading="lazy"{% endunless %}{% if post.image_position %} style="object-position: {{ post.image_position }};"{% endif %}>
+      <a class="post-list__row" href="{{ post.url | relative_url }}">
+        <span class="post-list__small-thumb">
+          {%- if post.image -%}<img src="{{ post.image | relative_url }}" alt="" loading="lazy"{% if post.image_position %} style="object-position: {{ post.image_position }};"{% endif %}>{%- endif -%}
+        </span>
+        <span class="post-list__text">
+          <span class="post-meta">{{ post.date | date: "%Y年%-m月%-d日" }}</span>
+          <span class="post-list__title">{{ post.title | escape }}</span>
+        </span>
       </a>
-      {%- endif -%}
-      {%- if site.show_excerpts -%}
-        {{ post.excerpt }}
-      {%- endif -%}
     </li>
     {%- endfor -%}
   </ul>
