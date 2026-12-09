@@ -1,0 +1,13 @@
+{%- comment -%} 連載の話を番号つきの写真カードで並べる（トップと連載ページで使う）。使い方：include series-cards.html key="cuboro" {%- endcomment -%}
+{%- include series-episodes.html key=include.key -%}
+<ol class="series-cards">
+  {%- for ep in series_eps -%}
+  <li>
+    <a href="{{ ep.url | relative_url }}">
+      <span class="series-cards__thumb">{%- if ep.image -%}<img src="{{ ep.image | relative_url }}" alt="" loading="lazy"{% if ep.image_position %} style="object-position: {{ ep.image_position }};"{% endif %}>{%- endif -%}</span>
+      <span class="series-cards__no">第{{ forloop.index }}話</span>
+      <span class="series-cards__title">{{ ep.title | escape }}</span>
+    </a>
+  </li>
+  {%- endfor -%}
+</ol>

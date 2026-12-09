@@ -1,0 +1,10 @@
+{%- comment -%} 記事の本文の上に出す「連載 ○○ 第n話／全n話」（front matter に series: がある記事だけ） {%- endcomment -%}
+{%- if page.series -%}
+  {%- include series-episodes.html key=page.series -%}
+  {%- for ep in series_eps -%}{%- if ep.url == page.url -%}{%- assign ep_no = forloop.index -%}{%- endif -%}{%- endfor -%}
+<a class="series-head" href="{{ series_info.url | relative_url }}">
+  <span class="series-head__label">連載</span>
+  <span class="series-head__title">{{ series_info.title }}</span>
+  <span class="series-head__no">第{{ ep_no }}話／全{{ series_eps.size }}話</span>
+</a>
+{%- endif -%}

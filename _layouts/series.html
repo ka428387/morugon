@@ -1,0 +1,12 @@
+---
+layout: default
+---
+{%- comment -%} 連載ページ（series/キー.md）。中身は _data/series.yml と、series: キー を書いた記事から自動で作る {%- endcomment -%}
+{%- assign s = site.data.series[page.series] -%}
+<div class="series-page">
+  <p class="series-page__label">連載</p>
+  <h1 class="page-heading">{{ s.title }}</h1>
+  <p class="series-page__desc">{{ s.description }}</p>
+  {% include series-cards.html key=page.series %}
+  {{ content }}
+</div>

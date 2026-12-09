@@ -210,9 +210,9 @@ a.pager__link {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 3 / 1; /* PCはシェア画像（ogp.jpg）の写真部分と同じ横長。スマホは下で3:2 */
   object-fit: cover;
-  object-position: center 60%;
+  object-position: center 55%;
   border-radius: 6px;
   margin: 0 0 1.4em;
 }
@@ -224,7 +224,7 @@ a.pager__link {
   margin: 0 0 0.3em;
 }
 .home-intro__title span {
-  display: inline-block; /* スマホでは「三兄弟と、」のあとで折り返す */
+  display: inline-block; /* スマホでは読点のあとで折り返す */
 }
 .home-intro__text {
   margin: 0;
@@ -234,7 +234,7 @@ a.pager__link {
 }
 @media (max-width: 600px) {
   .home-intro__photo {
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 3 / 2;
   }
   .home-intro__title {
     font-size: 1.3em;
@@ -311,4 +311,233 @@ a.pager__link {
   border-bottom: 1px solid #e5e5e5;
   padding-bottom: 0.4em;
   margin: 0 0 1em;
+}
+
+/* 連載（_data/series.yml・_includes/series-*.html・_layouts/series.html） */
+/* 記事の上の「連載 ○○ 第n話／全n話」 */
+.series-head,
+.series-head:visited {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.2em 0.6em;
+  margin: 0 0 1.5em;
+  padding: 0.45em 0.9em;
+  border-radius: 999px;
+  background: #f4efe6;
+  color: #333333;
+  font-size: 0.85em;
+  text-decoration: none;
+}
+.series-head:hover {
+  background: #efe7da;
+  text-decoration: none;
+}
+.series-head__label,
+.series-nav__label,
+.series-page__label {
+  color: #4a90a4;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+.series-head__title {
+  font-weight: bold;
+}
+.series-head__no {
+  color: #777777;
+}
+
+/* 記事の下の「次の話」と目次 */
+.series-nav {
+  margin: 2.5em 0 2em;
+  padding: 1.3em 1.4em 1.1em;
+  border-radius: 8px;
+  background: #f8f5ef;
+}
+.series-nav .series-nav__heading {
+  margin: 0 0 1em;
+  font-weight: bold;
+}
+.series-nav__label {
+  margin-right: 0.6em;
+}
+.series-nav__next,
+.series-nav__next:visited {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  margin: 0 0 1.1em;
+  padding: 0.8em;
+  border-radius: 6px;
+  background: #ffffff;
+  color: #333333;
+  text-decoration: none;
+}
+.series-nav__next:hover {
+  text-decoration: none;
+  color: #4a90a4;
+}
+.series-nav__next img {
+  flex: 0 0 120px;
+  width: 120px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  margin: 0;
+}
+.series-nav__next-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2em;
+  min-width: 0;
+}
+.series-nav__next-label {
+  font-size: 0.8em;
+  color: #4a90a4;
+  font-weight: bold;
+}
+.series-nav__next-title {
+  font-weight: bold;
+  line-height: 1.5;
+}
+.series-nav__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.9em;
+}
+.series-nav__list li {
+  display: flex;
+  gap: 0.8em;
+  margin: 0;
+  padding: 0.45em 0;
+  border-top: 1px solid #ebe5da;
+}
+.series-nav__no {
+  flex: 0 0 1.6em;
+  height: 1.6em;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #777777;
+  font-size: 0.85em;
+  text-align: center;
+  line-height: 1.6em;
+}
+.series-nav__list li.is-current .series-nav__no {
+  background: #4a90a4;
+  color: #ffffff;
+}
+.series-nav__title {
+  line-height: 1.6;
+}
+.series-nav__list a.series-nav__title,
+.series-nav__list a.series-nav__title:visited {
+  color: #333333;
+}
+.series-nav__title small {
+  display: block;
+  color: #4a90a4;
+  font-size: 0.85em;
+}
+@media (max-width: 600px) {
+  .series-nav {
+    padding: 1.1em 1em 0.9em;
+  }
+  .series-nav__next img {
+    flex-basis: 88px;
+    width: 88px;
+    height: 66px;
+  }
+}
+
+/* 番号つきの写真カード（トップ・連載ページ） */
+.series-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.2em 1em;
+}
+.series-cards li {
+  margin: 0;
+}
+.series-cards a,
+.series-cards a:visited {
+  display: block;
+  color: #333333;
+  text-decoration: none;
+}
+.series-cards a:hover {
+  color: #4a90a4;
+  text-decoration: none;
+}
+.series-cards__thumb {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #f3f3f3;
+  margin-bottom: 0.5em;
+}
+.series-cards__thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  margin: 0;
+}
+.series-cards__no {
+  display: block;
+  font-size: 0.75em;
+  font-weight: bold;
+  color: #4a90a4;
+  letter-spacing: 0.05em;
+}
+.series-cards__title {
+  display: block;
+  font-size: 0.9em;
+  line-height: 1.5;
+}
+@media (min-width: 600px) {
+  .series-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .series-cards__title {
+    font-size: 0.85em;
+  }
+}
+
+/* トップの連載の枠 */
+.home-series {
+  margin: 0 0 3em;
+}
+.home-series .home-series__title {
+  margin: 0 0 0.2em;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+.home-series__title a,
+.home-series__title a:visited {
+  color: #333333;
+}
+.home-series .home-series__desc {
+  margin: 0 0 1.2em;
+  color: #777777;
+  font-size: 0.9em;
+  line-height: 1.8;
+}
+
+/* 連載ページ */
+.series-page__label {
+  margin: 0;
+  font-size: 0.85em;
+}
+.series-page .page-heading {
+  margin-top: 0.1em;
+}
+.series-page__desc {
+  color: #666666;
+  line-height: 1.9;
+  margin: 0 0 2em;
 }

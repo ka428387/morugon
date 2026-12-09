@@ -1,0 +1,5 @@
+{%- comment -%}
+  連載の情報を series_info に、話を古い順に series_eps に入れる。使い方：include series-episodes.html key="cuboro"
+{%- endcomment -%}
+{%- assign series_info = site.data.series[include.key] -%}
+{%- assign series_eps = site.posts | where: "series", include.key | reverse -%}

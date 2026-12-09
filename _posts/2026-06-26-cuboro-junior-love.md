@@ -6,6 +6,7 @@ image: /assets/images/cuboro-junior-01.jpg
 twitter_image: /assets/images/cuboro-junior-01.jpg
 categories: [あそび]
 tags: [キュボロ, 木のおもちゃ]
+series: cuboro
 permalink: /entry/20260626/
 excerpt: "キュボロ・ジュニアは“簡易版”じゃない。大好きなジュニアの話。"
 status: published

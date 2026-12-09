@@ -1,0 +1,7 @@
+# 連載の一覧。記事の front matter に「series: キー」を書くと、その連載の1話になる。
+# 話の順番は記事の日付の古い順（第1話＝いちばん古い記事）。
+# 連載ページは series/キー.md（layout: series）。トップに出すのは _includes/home-series.html。
+cuboro:
+  title: "キュボロのはなし"
+  description: "CUBORO（キュボロ）は、ブロックの中をビー玉が通る、スイスのおもちゃです。我が家はCUBOROが大好きです。CUBOROについて考えたことをまとめました。"
+  url: /series/cuboro/

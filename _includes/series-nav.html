@@ -1,0 +1,34 @@
+{%- comment -%} 記事の本文の下に出す、連載の「次の話」と目次（front matter に series: がある記事だけ） {%- endcomment -%}
+{%- if page.series -%}
+  {%- include series-episodes.html key=page.series -%}
+  {%- assign next_ep = nil -%}
+  {%- assign next_index = nil -%}
+  {%- for ep in series_eps -%}
+    {%- if ep.url == page.url -%}{%- assign next_index = forloop.index -%}{%- endif -%}
+  {%- endfor -%}
+  {%- if next_index and next_index < series_eps.size -%}{%- assign next_ep = series_eps[next_index] -%}{%- endif -%}
+<nav class="series-nav" aria-label="連載の目次">
+  <p class="series-nav__heading"><span class="series-nav__label">連載</span>{{ series_info.title }}</p>
+  {%- if next_ep -%}
+  <a class="series-nav__next" href="{{ next_ep.url | relative_url }}">
+    {%- if next_ep.image -%}<img src="{{ next_ep.image | relative_url }}" alt="" loading="lazy">{%- endif -%}
+    <span class="series-nav__next-body">
+      <span class="series-nav__next-label">次の話　第{{ next_index | plus: 1 }}話</span>
+      <span class="series-nav__next-title">{{ next_ep.title | escape }}</span>
+    </span>
+  </a>
+  {%- endif -%}
+  <ol class="series-nav__list">
+    {%- for ep in series_eps -%}
+    <li{% if ep.url == page.url %} class="is-current"{% endif %}>
+      <span class="series-nav__no">{{ forloop.index }}</span>
+      {%- if ep.url == page.url -%}
+      <span class="series-nav__title">{{ ep.title | escape }}<small>いま読んでいる話</small></span>
+      {%- else -%}
+      <a class="series-nav__title" href="{{ ep.url | relative_url }}">{{ ep.title | escape }}</a>
+      {%- endif -%}
+    </li>
+    {%- endfor -%}
+  </ol>
+</nav>
+{%- endif -%}

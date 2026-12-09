@@ -5,6 +5,7 @@ date: 2026-06-26 00:01:00 +0900
 image: /assets/images/cuboro-junior-09.jpg
 categories: [あそび]
 tags: [キュボロ, 木のおもちゃ]
+series: cuboro
 permalink: /entry/20260622/
 excerpt: "永遠のテーマ、「どのキュボロから買う？」問題。我が家がたどり着いた答えと、その理由を書きました。"
 status: published
