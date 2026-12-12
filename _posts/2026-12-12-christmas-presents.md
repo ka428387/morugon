@@ -52,7 +52,7 @@ status: published
 
 次男のプレゼントどうしよう…とクリスマス当日におもちゃ屋さんに駆け込んだ思い出。「忙しいときにすみません！」と言ったら「当日はむしろひまなので大丈夫ですよ〜」といろいろ相談にのってもらいました。（長男はサンプルのキュボロに夢中）
 
-このとき次男に届いたくまちゃんは「フランク」と名付けられ、いまでは次男の<a href="https://toy-advent.pages.dev/?y=2026&d=6" target="_blank" rel="noopener noreferrer">大事なお友達</a>になっています。
+このとき次男に届いたくまちゃんは「フランク」と名付けられ、いまでは次男の大事なお友達になっています。
 
 {% include item-box.html title="CUBORO DUO（キュボロ デュオ）" image="https://thumbnail.image.rakuten.co.jp/@0_mall/andchild/cabinet/cuboro/new/duo_1.jpg?_ex=240x240" rakuten_keyword="キュボロ デュオ 正規輸入品" no_amazon=true %}
 
