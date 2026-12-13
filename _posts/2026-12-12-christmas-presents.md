@@ -1,12 +1,12 @@
 ---
 layout: post-with-share
-title: "我が家のクリスマスプレゼント遍歴"
+title: "三兄弟のクリスマスプレゼント遍歴"
 date: 2026-12-12
 image: /assets/images/christmas-presents-01.jpg
 categories: [あそび]
 tags: [あそび, 木のおもちゃ, キュボロ]
 permalink: /entry/20261212/
-excerpt: "サンタさんから子どもたちへ、なにが届いたか。長男0歳から今年のリクエストまで、我が家のクリスマスプレゼントを記録してみました。"
+excerpt: "サンタさんから子どもたちへ、なにが届いたか。長男0歳から今年のリクエストまで、三兄弟のクリスマスプレゼントを記録してみました。"
 status: published
 ---
 
