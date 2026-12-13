@@ -3,6 +3,6 @@
 <section class="home-series">
   <h2 class="home-section-title">連載</h2>
   <p class="home-series__title"><a href="{{ s.url | relative_url }}">{{ s.title }}</a></p>
-  <p class="home-series__desc">{{ s.description }}</p>
+  <p class="home-series__desc">{{ s.home_description | default: s.description }}</p>
   {% include series-cards.html key="cuboro" %}
 </section>

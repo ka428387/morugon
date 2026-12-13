@@ -527,6 +527,38 @@ a.pager__link {
   font-size: 0.9em;
   line-height: 1.8;
 }
+/* トップでは連載カードを横に1列で並べ、横スクロールで送る（2026-12-13）。
+   スマホは次のカードが少し見えるようにし、画面の端までカードを流す。
+   PCは4枚ぶんが並び、話が増えたら横にスクロールする。連載ページ（_layouts/series.html）は今までどおりのグリッド */
+.home-series .series-cards {
+  display: flex;
+  gap: 1em;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  padding-bottom: 0.4em;
+}
+.home-series .series-cards li {
+  flex: 0 0 calc((100% - 3em) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (max-width: 600px) {
+  .home-series .series-cards {
+    margin: 0 -15px;
+    padding: 0 15px 0.2em;
+    scroll-padding: 0 15px;
+    scrollbar-width: none;
+  }
+  .home-series .series-cards::-webkit-scrollbar {
+    display: none;
+  }
+  .home-series .series-cards li {
+    flex-basis: 70%;
+  }
+}
 
 /* 連載ページ */
 .series-page__label {
@@ -598,7 +630,7 @@ a.pager__link {
 }
 
 .home-catnav {
-  margin: 0 0 3em;
+  margin: 2.5em 0 2em;
 }
 .home-catnav__list {
   list-style: none;
