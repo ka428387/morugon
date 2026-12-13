@@ -54,5 +54,10 @@ layout: default
   </nav>
   {%- endif -%}
 
+  {%- comment -%} カテゴリから探すは新着の下、1ページ目だけ（2026-12-13） {%- endcomment -%}
+  {%- unless paginator.page > 1 -%}
+    {%- include home-catnav.html -%}
+  {%- endunless -%}
+
   <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
 </div>
