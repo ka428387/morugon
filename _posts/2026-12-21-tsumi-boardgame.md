@@ -1,6 +1,6 @@
 ---
 layout: post-with-share
-title: "積みボードゲームと向き合う冬休み"
+title: "積みボードゲーム・2026冬"
 date: 2026-12-21
 image: /assets/images/tsumi-boardgame-01.jpg
 categories: [あそび]
