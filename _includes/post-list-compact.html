@@ -1,0 +1,20 @@
+{%- comment -%}
+  記事の一覧（左に小さな写真、右に日付と題名）。トップ・/page2/ 以降・記事一覧（/posts/）で使う。
+  書き方：include post-list-compact.html posts=記事の並び limit=本数（limit を省くと全部）
+{%- endcomment -%}
+{%- assign list_limit = include.limit | default: 9999 -%}
+<ul class="post-list post-list--compact">
+  {%- for post in include.posts limit: list_limit -%}
+  <li>
+    <a class="post-list__row" href="{{ post.url | relative_url }}">
+      <span class="post-list__small-thumb">
+        {%- if post.image -%}<img src="{{ post.image | relative_url }}" alt="" loading="lazy"{% if post.image_position %} style="object-position: {{ post.image_position }};"{% endif %}>{%- endif -%}
+      </span>
+      <span class="post-list__text">
+        <span class="post-meta">{{ post.date | date: "%Y年%-m月%-d日" }}</span>
+        <span class="post-list__title">{{ post.title | escape }}</span>
+      </span>
+    </a>
+  </li>
+  {%- endfor -%}
+</ul>

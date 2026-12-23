@@ -313,6 +313,15 @@ a.pager__link {
   margin: 0 0 1em;
 }
 
+/* トップの新着3本と「記事一覧を見る」 */
+.home-new {
+  margin: 0 0 2.5em;
+}
+.home-new__more {
+  text-align: right;
+  margin: 1em 0 0;
+}
+
 /* 連載（_data/series.yml・_includes/series-*.html・_layouts/series.html） */
 /* 記事の上の「連載 ○○ 第n話／全n話」 */
 .series-head,

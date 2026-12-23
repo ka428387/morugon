@@ -6,58 +6,43 @@ layout: default
     <h1 class="page-heading">{{ page.title }}</h1>
   {%- endif -%}
 
-  {%- comment -%} 自己紹介と季節の帯は1ページ目だけ（/page2/ 以降は記事一覧だけ） {%- endcomment -%}
-  {%- unless paginator.page > 1 -%}
+  {%- comment -%}
+    1ページ目の並び（2026-12-23）：写真と見出し→季節の帯→新着3本→よく読まれている記事→連載→カテゴリから探す。
+    新着の続きは「記事一覧」（/posts/）へ。/page2/ 以降は前からあるURLなので、記事一覧だけで残してある
+  {%- endcomment -%}
+  {%- if paginator.page > 1 -%}
+    {{ content }}
+    {% include post-list-compact.html posts=paginator.posts %}
+
+    {%- if paginator.total_pages > 1 -%}
+    <nav class="pager" aria-label="記事一覧のページ">
+      {%- if paginator.previous_page -%}
+        <a class="pager__link pager__prev" href="{{ paginator.previous_page_path | relative_url }}">← 新しい記事</a>
+      {%- else -%}
+        <span class="pager__link pager__prev"></span>
+      {%- endif -%}
+      <span class="pager__count">{{ paginator.page }} / {{ paginator.total_pages }}</span>
+      {%- if paginator.next_page -%}
+        <a class="pager__link pager__next" href="{{ paginator.next_page_path | relative_url }}">古い記事 →</a>
+      {%- else -%}
+        <span class="pager__link pager__next"></span>
+      {%- endif -%}
+    </nav>
+    {%- endif -%}
+
+  {%- else -%}
     {%- include home-intro.html -%}
     {%- include season-banner.html -%}
-    {%- include home-series.html -%}
+    <section class="home-new">
+      <h2 class="home-section-title">新着記事</h2>
+      {{ content }}
+      {% include post-list-compact.html posts=site.posts limit=3 %}
+      <p class="home-new__more"><a href="{{ "/posts/" | relative_url }}">記事一覧を見る →</a></p>
+    </section>
     {%- include home-popular.html -%}
-    <h2 class="home-section-title">新着記事</h2>
-  {%- endunless -%}
-
-  {{ content }}
-
-  {%- comment -%}
-    5本ずつ（_config.yml の paginate）。左に小さな写真、右に日付と題名だけ（紹介文は出さない。2026-12-09）。
-    写真は画面に近づいてから読み込む（トップの上のほうは別の写真なので）
-  {%- endcomment -%}
-  {%- assign list_posts = paginator.posts | default: site.posts -%}
-  <ul class="post-list post-list--compact">
-    {%- for post in list_posts -%}
-    <li>
-      <a class="post-list__row" href="{{ post.url | relative_url }}">
-        <span class="post-list__small-thumb">
-          {%- if post.image -%}<img src="{{ post.image | relative_url }}" alt="" loading="lazy"{% if post.image_position %} style="object-position: {{ post.image_position }};"{% endif %}>{%- endif -%}
-        </span>
-        <span class="post-list__text">
-          <span class="post-meta">{{ post.date | date: "%Y年%-m月%-d日" }}</span>
-          <span class="post-list__title">{{ post.title | escape }}</span>
-        </span>
-      </a>
-    </li>
-    {%- endfor -%}
-  </ul>
-
-  {%- if paginator.total_pages > 1 -%}
-  <nav class="pager" aria-label="記事一覧のページ">
-    {%- if paginator.previous_page -%}
-      <a class="pager__link pager__prev" href="{{ paginator.previous_page_path | relative_url }}">← 新しい記事</a>
-    {%- else -%}
-      <span class="pager__link pager__prev"></span>
-    {%- endif -%}
-    <span class="pager__count">{{ paginator.page }} / {{ paginator.total_pages }}</span>
-    {%- if paginator.next_page -%}
-      <a class="pager__link pager__next" href="{{ paginator.next_page_path | relative_url }}">古い記事 →</a>
-    {%- else -%}
-      <span class="pager__link pager__next"></span>
-    {%- endif -%}
-  </nav>
-  {%- endif -%}
-
-  {%- comment -%} カテゴリから探すは新着の下、1ページ目だけ（2026-12-13） {%- endcomment -%}
-  {%- unless paginator.page > 1 -%}
+    {%- include home-series.html -%}
     {%- include home-catnav.html -%}
-  {%- endunless -%}
+  {%- endif -%}
 
   <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
 </div>
